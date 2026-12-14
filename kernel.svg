@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="630" viewBox="0 0 1120 630" role="img" aria-label="高斯核回归计算图。第 51 行长度 4.7 cm，带宽 0.60 cm，预测 1.668 cm。" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" style="max-width:100%;height:auto;font-variant-numeric:tabular-nums"><title>高斯核回归计算图。第 51 行长度 4.7 cm，带宽 0.60 cm，预测 1.668 cm。</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#192b32"/></marker></defs>
+<rect x="0" y="0" width="1120" height="630" rx="0" fill="white" stroke="none"/>
+<text x="36" y="57" font-size="23" text-anchor="start" font-weight="650" fill="#192b32">(a)  观测与查询</text>
+<text x="346" y="57" font-size="23" text-anchor="start" font-weight="650" fill="#192b32">(b)  从距离到权重</text>
+<text x="803" y="57" font-size="23" text-anchor="start" font-weight="650" fill="#192b32">(c)  加权读出</text>
+<rect x="36" y="87" width="246" height="194" rx="5" fill="#f0f6fa" stroke="#bed2e2"/>
+<text x="95" y="123" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">行号</text>
+<text x="202" y="123" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">长度 xᵢ</text>
+<text x="95" y="165" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#1</text><text x="202" y="165" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">1.4 cm</text>
+<text x="95" y="207" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#54</text><text x="202" y="207" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">4.0 cm</text>
+<text x="95" y="249" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#102</text><text x="202" y="249" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">5.1 cm</text>
+<rect x="36" y="310" width="246" height="102" rx="5" fill="#fdf4eb" stroke="#e4c7aa"/>
+<text x="159" y="348" font-size="17" text-anchor="middle" font-weight="600" fill="#a85013">查询 Q · #51</text>
+<text x="159" y="385" font-size="22" text-anchor="middle" font-weight="600" fill="#a85013">q = 4.7 cm</text>
+<path d="M282 181 H342" stroke="#192b32" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<path d="M282 361 H342" stroke="#192b32" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="346" y="87" width="393" height="325" rx="5" fill="#f8f6fb" stroke="#cdc6df"/>
+<text x="542" y="128" font-size="24" text-anchor="middle" font-weight="600" fill="#665191">sᵢ = −(q − xᵢ)² / (2h²)</text>
+<text x="542" y="165" font-size="18" text-anchor="middle" font-weight="400" fill="#665191">α = softmax(s)　│　h = 0.60 cm</text>
+<path d="M370 192H715" stroke="#cdc6df"/>
+<text x="401" y="228" font-size="17" text-anchor="middle" font-weight="600" fill="#506570">行号</text>
+<text x="490" y="228" font-size="15" text-anchor="middle" font-weight="600" fill="#506570">|q − xᵢ| / cm</text>
+<text x="619" y="228" font-size="17" text-anchor="middle" font-weight="600" fill="#506570">权重 αᵢ</text>
+<text x="401" y="269" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#1</text><text x="487" y="269" font-size="17" text-anchor="middle" font-weight="600" fill="#506570">3.3</text><rect x="545" y="256" width="78" height="13" rx="5" fill="#e4dfef" stroke="none"/><rect x="545" y="256" width="0.0000161098176322765" height="13" rx="5" fill="#665191" stroke="none"/><text x="721" y="269" font-size="16" text-anchor="end" font-weight="600" fill="#665191">&lt;0.05%</text>
+<text x="401" y="320" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#54</text><text x="487" y="320" font-size="17" text-anchor="middle" font-weight="600" fill="#506570">0.7</text><rect x="545" y="307" width="78" height="13" rx="5" fill="#e4dfef" stroke="none"/><rect x="545" y="307" width="30.21573343677768" height="13" rx="5" fill="#665191" stroke="none"/><text x="721" y="320" font-size="16" text-anchor="end" font-weight="600" fill="#665191">38.74%</text>
+<text x="401" y="371" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#102</text><text x="487" y="371" font-size="17" text-anchor="middle" font-weight="600" fill="#506570">0.4</text><rect x="545" y="358" width="78" height="13" rx="5" fill="#e4dfef" stroke="none"/><rect x="545" y="358" width="47.78425045340468" height="13" rx="5" fill="#665191" stroke="none"/><text x="721" y="371" font-size="16" text-anchor="end" font-weight="600" fill="#665191">61.26%</text>
+<path d="M739 251 H799" stroke="#192b32" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<rect x="803" y="87" width="281" height="325" rx="5" fill="#f0f8f6" stroke="#b1d4cd"/>
+<text x="943" y="129" font-size="25" text-anchor="middle" font-weight="600" fill="#087568">ŷ = Σᵢ αᵢ yᵢ</text>
+<text x="943" y="166" font-size="17" text-anchor="middle" font-weight="600" fill="#506570">各行的贡献 / cm</text>
+<text x="836" y="211" font-size="18" text-anchor="start" font-weight="400" fill="#216597">#1</text><text x="1048" y="211" font-size="19" text-anchor="end" font-weight="600" fill="#087568">&lt;0.0005</text>
+<text x="836" y="250" font-size="18" text-anchor="start" font-weight="400" fill="#216597">#54</text><text x="1048" y="250" font-size="19" text-anchor="end" font-weight="600" fill="#087568">0.504</text>
+<text x="836" y="289" font-size="18" text-anchor="start" font-weight="400" fill="#216597">#102</text><text x="1048" y="289" font-size="19" text-anchor="end" font-weight="600" fill="#087568">1.164</text>
+<path d="M829 316H1058" stroke="#b1d4cd"/>
+<text x="943" y="371" font-size="32" text-anchor="middle" font-weight="700" fill="#087568">1.668 cm</text>
+<rect x="36" y="449" width="703" height="70" rx="5" fill="#f0f6fa" stroke="#bed2e2"/>
+<text x="60" y="492" font-size="19" text-anchor="start" font-weight="600" fill="#216597">已知宽度 yᵢ</text>
+<text x="278" y="492" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#1 → 0.2 cm</text>
+<text x="453" y="492" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#54 → 1.3 cm</text>
+<text x="628" y="492" font-size="17" text-anchor="middle" font-weight="600" fill="#216597">#102 → 1.9 cm</text>
+<path d="M739 484 H943 V416" stroke="#192b32" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+<path d="M36 551H1084" stroke="#ccdadd"/>
+<text x="36" y="589" font-size="18" text-anchor="start" font-weight="400" fill="#192b32">图 2    长度决定权重，已知宽度只参与最后求和。第 51 行的真实宽度留作核对。</text>
+<text x="1084" y="589" font-size="14" text-anchor="end" font-weight="400" fill="#506570">R. A. Fisher · UCI Iris · CC BY 4.0</text>
+</svg>

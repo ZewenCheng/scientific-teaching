@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>哪朵花最有参考价值？ · Teaching</title>
+<style>
+:root{--ink:#192b32;--muted:#506570;--hair:#d4dfe1;--blue:#216597;--orange:#a85013;--teal:#087568;--violet:#665191;--red:#ae3d50;--paper:#fcfcfa;--serif:Georgia,"Noto Serif CJK SC","Songti SC",SimSun,serif;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1080px,91%);margin:auto}
+header,.row,.heading,.actions,.tabs,.key{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:19px 0;border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:11px;font:600 24px var(--serif);letter-spacing:-.7px}
+button,input{color:inherit;font:inherit}button{border:0;cursor:pointer;background:none;padding:0}a{color:var(--blue);text-underline-offset:4px}
+button:hover,a:hover{color:var(--teal)}:focus-visible{outline:3px solid #3274aa;outline-offset:4px}
+code,.cmd,.key,.mono{font:15px var(--mono)}
+.cmd,.ghost,.action{background:white;border:1px solid #c3d1d3;border-radius:6px;padding:6px 12px}
+.cmd{display:flex;align-items:center;gap:12px;font-weight:600}.cmd small{font:13px system-ui;color:var(--muted)}
+.ghost,.action{font-size:14px}.action{background:var(--teal);border-color:var(--teal);color:white}.action:hover{color:#fff;background:#045e55}
+.eyebrow{font:600 13px var(--mono);letter-spacing:1.35px;text-transform:uppercase;color:var(--teal);margin:34px 0 12px}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.28;letter-spacing:-.035em}h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(23px,3vw,31px)}
+.lead{font-size:18px;margin:14px 0 26px;max-width:850px;color:#394f5b}
+.query{color:var(--orange)}.input{color:var(--blue)}.result{color:var(--teal)}.truth{color:var(--red)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 328px;align-items:start;gap:32px;border-block:1px solid var(--hair);padding:22px 0 21px}
+.plot{align-self:center;min-width:0}#chart svg,.wide svg{width:100%;height:auto;display:block}
+.note,figcaption,footer,.tiny{font-size:14px;color:var(--muted);line-height:1.7}
+figcaption{margin-top:9px}.lab figcaption{padding-left:10px;max-width:630px}
+.tools{padding:4px 0 3px 27px;border-left:1px solid var(--hair)}.label{font-weight:650}.number{font:600 22px var(--mono);letter-spacing:-1px}
+#width{width:100%;accent-color:var(--violet);margin:13px 0 3px;cursor:pointer;min-height:24px}
+.presets{font-size:13px;color:var(--muted);margin:0 0 17px}.presets button{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;border-bottom:1px solid #e2e9e8;padding:8px 6px;white-space:nowrap}
+th{font-size:13px;color:var(--muted);font-weight:500}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}
+td{font-family:var(--mono)}.tools th,.tools td{padding:7px 3px}.tools td:first-child{color:var(--blue);font-weight:bold}
+.track{display:block;width:100%;height:5px;background:#e3eaf0;margin:4px 0 0}.track span{display:block;background:var(--blue);height:100%}
+.est{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.est output{display:block;line-height:1.1;margin-top:5px;font:600 30px var(--mono);letter-spacing:-1.2px}
+#answer{margin-top:8px;min-height:22px;font-size:13px}.tiny{font-size:13px}
+.read{padding:34px 0 15px}.tabs{margin:18px 0 24px;gap:0;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs button{display:flex;gap:7px;justify-content:center;align-items:baseline;padding:10px 2px 12px;border-bottom:3px solid transparent;font-size:16px}
+.tabs code{font-size:13px;color:var(--muted)}.tabs [aria-selected=true]{font-weight:700;border-bottom-color:var(--teal);color:var(--teal)}.tabs [aria-selected=true] code{color:var(--teal)}
+#panel{min-height:270px;scroll-margin-top:20px}#panel p{max-width:820px;margin:10px 0 18px}#panel .note{max-width:870px}
+h3{font:600 23px/1.5 var(--serif)}.wide{overflow:auto;margin:18px 0 8px}.wide svg{min-width:720px;border:1px solid var(--hair);background:#fff}.wide table{min-width:620px}
+.math{font:normal 21px/2 var(--serif);letter-spacing:.15px;overflow:auto;padding:14px 22px;background:#edf4f1;border-left:3px solid var(--teal);margin:14px 0;white-space:nowrap}
+.math small{display:block;font:14px/1.65 system-ui;color:var(--muted);white-space:normal}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:22px 0}
+.steps article{border-top:2px solid var(--violet);padding-top:13px}.steps strong{font-size:19px}.steps b{color:var(--teal);font:600 24px var(--mono)}
+.actions{margin:18px 0;flex-wrap:wrap;justify-content:flex-start}.actions .note{font-size:13px}
+footer{border-top:1px solid var(--hair);padding:22px 0 38px;margin-top:28px}footer p{margin:6px 0}
+dialog{border:1px solid #dbe4e3;width:min(510px,94vw);padding:24px;border-radius:10px;color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#0b24354a}dialog input{width:100%;padding:9px 12px;border:1px solid var(--teal);border-radius:5px;font:18px var(--mono);margin:15px 0}
+#choices button{display:grid;width:100%;grid-template-columns:32px 94px 1fr;gap:6px;text-align:left;align-items:center;padding:9px 10px;border-radius:5px}
+#choices [aria-selected=true]{background:#e6f4f0;color:#075c53}#choices .key,dialog .tiny{color:#617281;font-size:13px}#choices{margin-bottom:10px}
+@media(max-width:950px){.lab{grid-template-columns:minmax(0,1fr) 277px;gap:15px}.tools{padding-left:16px}.tabs button{flex-direction:column;align-items:center;gap:0}.heading{flex-wrap:wrap}}
+@media(max-width:760px){.lab{grid-template-columns:1fr;padding-top:12px;gap:18px}.tools{border:0;border-top:1px solid var(--hair);padding:16px 0 0}.lab figcaption{padding:0}.tools table{font-size:15px}.est{margin:9px 0}.steps{grid-template-columns:1fr;gap:12px}.tabs{grid-template-columns:repeat(3,1fr)}.lead{font-size:16px;margin:12px 0 16px}.eyebrow{margin-top:22px}header{padding:14px 0}.brand{font-size:20px}.heading{gap:10px}.cmd{gap:6px;font-size:14px;padding:6px 8px}.read{padding-top:22px}.math{font-size:18px;padding:10px}h3{font-size:21px}}
+@media(max-width:440px){.eyebrow{font-size:11px;letter-spacing:.65px;word-spacing:0}dialog{padding:15px}.cmd small{display:none}#choices button{grid-template-columns:18px 78px 1fr;font-size:14px}}
+@media print{button,dialog,.tabs,.actions{display:none!important}body{background:white}.lab,.wide{break-inside:avoid}.wide svg{min-width:0}.wide{overflow:visible}}
+</style>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="31" height="28" viewBox="0 0 31 28"><path d="M3 22Q12 3 28 8M3 22Q12 11 28 19" fill="none" stroke="#087568" stroke-width="2"/><circle cx="4" cy="21" r="3.3" fill="#087568"/><circle cx="27" cy="8" r="3" fill="#216597"/><circle cx="27" cy="19" r="3" fill="#a85013"/></svg>Teaching</div>
+  <button class="cmd" id="open" aria-haspopup="dialog" aria-label="打开 teaching 指令补全">/teaching <small>选择讲法 ⌄</small></button>
+</header>
+<main>
+  <p class="eyebrow">01　/　Kernel regression　·　UCI Iris</p>
+  <h1>哪朵花最有参考价值？</h1>
+  <p class="lead">第 <b class="query">51</b> 朵花的花瓣长 <b class="query">4.7 cm</b>。先遮住它的宽度。只看另外三朵花，怎样估计这个未知数？试着调大带宽，看看最远的那朵花能分到多少权重。</p>
+  <section class="lab" aria-label="核回归交互实验">
+    <figure class="plot"><div id="chart"></div>
+      <figcaption><b>图 1</b>　<span class="input">蓝点</span>表示已知记录，外圈越大，权重越高。<span class="result">绿色曲线</span>给出不同长度下的估计。沿<span class="query">橙色虚线</span>找到菱形，就读出了第 51 朵花的预测宽度。</figcaption>
+    </figure>
+    <div class="tools">
+      <div class="row"><label class="label" for="width">核带宽 <i>h</i></label><output class="number" id="h" for="width"></output></div>
+      <input type="range" min="0.2" max="3" step="0.05" value="0.6" id="width">
+      <div class="row presets"><button data-h="0.2">窄 · 0.2</button><button data-h="0.6">重置 · 0.6</button><button data-h="3">宽 · 3.0</button></div>
+      <table aria-label="已知记录和实时权重"><thead><tr><th>行号</th><th>长/cm</th><th>宽/cm</th><th>权重</th></tr></thead><tbody id="weights"></tbody></table>
+      <div class="est"><div><span class="tiny">预测花瓣宽度</span><output id="estimate" class="result" for="width"></output></div><button class="ghost" id="reveal" aria-pressed="false">揭晓真值</button></div>
+      <p id="answer"></p>
+    </div>
+  </section>
+  <section class="read" id="views">
+    <div class="heading"><h2>跟着第 51 朵花读懂核回归</h2><span class="note" id="readout"></span></div>
+    <div role="tablist" aria-label="六种讲法" class="tabs" id="tabs"></div>
+    <div id="panel" tabindex="0" role="tabpanel"></div>
+    <div class="actions"><button id="copy" class="ghost">复制当前指令</button><code id="instruction"></code><span role="status" id="status" class="note"></span></div>
+  </section>
+  <noscript>启用 JavaScript 后可以调整带宽。取 h = 0.6 cm 时，预测约 1.668 cm。可直接查看 <a href="kernel.svg">方法图</a>。</noscript>
+</main>
+<footer>
+  <p><b>数据</b>　R. A. Fisher，<a href="https://archive.ics.uci.edu/dataset/53/iris">UCI Iris</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。按 <a href="https://archive.ics.uci.edu/ml/machine-learning-databases/iris/iris.data">iris.data</a> 非空记录从 1 编号，摘取第 1、54、102、51 行的第 3、4 列。将原分类数据改作单变量回归演示。</p>
+  <p><b>方法</b>　<a href="https://d2l.ai/chapter_attention/queries-keys-values.html">Nadaraya–Watson 核回归</a>。这四行用于解释一次计算，无法据此选择最优带宽或推断测试集性能。　<a href="https://github.com/ZewenCheng/scientific-teaching">GitHub ↗</a></p>
+</footer>
+<dialog id="picker" aria-labelledby="choose">
+  <div class="row"><b id="choose">选一种讲法</b><button id="close" class="ghost" aria-label="关闭菜单">关闭</button></div>
+  <input id="prefix" aria-label="输入教学指令前缀" role="combobox" aria-controls="choices" aria-autocomplete="list" aria-expanded="true" autocomplete="off" spellcheck="false" placeholder="/teaching">
+  <div id="choices" role="listbox" aria-label="指令候选"></div>
+  <p class="tiny">↑ ↓ 选择，Enter 确认，Esc 关闭。选中后会跳到相应讲解，可复制指令到对话中。</p>
+</dialog>
+<script id="model">
+const known = [{id:1,x:1.4,y:0.2},{id:54,x:4.0,y:1.3},{id:102,x:5.1,y:1.9}]
+const query = {id:51,x:4.7}
+function estimate(q,h,rows=known) {
+  if (!(Number.isFinite(q) && Number.isFinite(h) && h>0 && rows.length)) throw RangeError('需要有限输入、正带宽和已知记录')
+  const scores=rows.map(r=>-0.5*((q-r.x)/h)**2)
+  const max=Math.max(...scores)
+  const k=scores.map(s=>Math.exp(s-max))
+  const sum=k.reduce((a,b)=>a+b,0)
+  const w=k.map(x=>x/sum)
+  const parts=w.map((a,i)=>a*rows[i].y)
+  return {h,scores,w,parts,y:parts.reduce((a,b)=>a+b,0)}
+}
+const modes=[
+  ['overview','看全局','模块怎样连接'],
+  ['zoom','看局部','模块里面怎么算'],
+  ['trace','跟样本','数值和形状怎么变'],
+  ['draw','看图解','画出运算与信息流'],
+  ['derive','推公式','每一步为什么成立'],
+  ['evolve','看演进','改变解决了什么问题']
+]
+function options(input) {
+ const s=input.trim().toLowerCase().replace(/^\/teaching(?:\s+|$)/,'')
+ return modes.filter(([key,cn,title],i)=>key.startsWith(s)||cn.includes(s)||title.includes(s)||s===String(i+1))
+}
+const fmt=(x,n=3)=>x.toFixed(n)
+const pct=x=> x>0&&x<0.0005?'&lt;0.05%':x<1&&x>0.9995?'&gt;99.95%':fmt(100*x,2)+'%'
+</script>
+<script id="figures">
+const colors={ink:'#192b32',gray:'#506570',line:'#d0dce1',blue:'#216597',gold:'#a85013',purple:'#665191',green:'#087568',red:'#ae3d50'}
+const {ink,gray,line,blue,gold,purple,green,red}=colors
+const tx=(x,y,t,f=18,c=ink,anchor='start',weight=400)=>`<text x="${x}" y="${y}" font-size="${f}" text-anchor="${anchor}" font-weight="${weight}" fill="${c}">${t}</text>`
+const box=(x,y,w,h,bg,stroke='none',radius=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" fill="${bg}" stroke="${stroke}"/>`
+const edge=d=>`<path d="${d}" stroke="${ink}" stroke-width="2" fill="none" marker-end="url(#arr)"/>`
+const svgStart=(w,h,desc)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${desc}" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" style="max-width:100%;height:auto;font-variant-numeric:tabular-nums"><title>${desc}</title>`
+function architecture(m) {
+ const sub=(i,x,text)=>tx(x,57,'('+i+')  '+text,23,ink,'start',650)
+ const col=(x,y,t,c=gray)=>tx(x,y,t,17,c,'middle',600)
+ const part=v=>v>0&&v<.0005?'&lt;0.0005':fmt(v)
+ return [
+  svgStart(1120,630,`高斯核回归计算图。第 51 行长度 4.7 cm，带宽 ${fmt(m.h,2)} cm，预测 ${fmt(m.y)} cm。`),
+  '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#192b32"/></marker></defs>',
+  box(0,0,1120,630,'white','none',0),sub('a',36,'观测与查询'),sub('b',346,'从距离到权重'),sub('c',803,'加权读出'),
+  box(36,87,246,194,'#f0f6fa','#bed2e2'),col(95,123,'行号',blue),col(202,123,'长度 xᵢ',blue),
+  ...known.map((r,i)=>col(95,165+42*i,'#'+r.id,blue)+col(202,165+42*i,fmt(r.x,1)+' cm',blue)),
+  box(36,310,246,102,'#fdf4eb','#e4c7aa'),col(159,348,'查询 Q · #51',gold),tx(159,385,'q = 4.7 cm',22,gold,'middle',600),
+  edge('M282 181 H342'),edge('M282 361 H342'),
+  box(346,87,393,325,'#f8f6fb','#cdc6df'),
+  tx(542,128,'sᵢ = −(q − xᵢ)² / (2h²)',24,purple,'middle',600),
+  tx(542,165,'α = softmax(s)　│　h = '+fmt(m.h,2)+' cm',18,purple,'middle'),
+  '<path d="M370 192H715" stroke="#cdc6df"/>',
+  col(401,228,'行号'),tx(490,228,'|q − xᵢ| / cm',15,gray,'middle',600),col(619,228,'权重 αᵢ'),
+  ...known.map((r,i)=>{let y=269+51*i
+   return col(401,y,'#'+r.id,blue)+col(487,y,fmt(Math.abs(query.x-r.x),1))+
+   box(545,y-13,78,13,'#e4dfef')+box(545,y-13,78*m.w[i],13,purple)+tx(721,y,pct(m.w[i]),16,purple,'end',600)}),
+  edge('M739 251 H799'),
+  box(803,87,281,325,'#f0f8f6','#b1d4cd'),
+  tx(943,129,'ŷ = Σᵢ αᵢ yᵢ',25,green,'middle',600),col(943,166,'各行的贡献 / cm'),
+  ...known.map((r,i)=>tx(836,211+i*39,'#'+r.id,18,blue)+tx(1048,211+i*39,part(m.parts[i]),19,green,'end',600)),
+  '<path d="M829 316H1058" stroke="#b1d4cd"/>',
+  tx(943,371,fmt(m.y)+' cm',32,green,'middle',700),
+  box(36,449,703,70,'#f0f6fa','#bed2e2'),tx(60,492,'已知宽度 yᵢ',19,blue,'start',600),
+  ...known.map((r,i)=>col(278+i*175,492,'#'+r.id+' → '+fmt(r.y,1)+' cm',blue)),
+  edge('M739 484 H943 V416'),
+  '<path d="M36 551H1084" stroke="#ccdadd"/>',
+  tx(36,589,'图 2    长度决定权重，已知宽度只参与最后求和。第 51 行的真实宽度留作核对。',18),
+  tx(1084,589,'R. A. Fisher · UCI Iris · CC BY 4.0',14,gray,'end'),'</svg>'
+ ].join('\n')
+}
+function plot(m,showTruth,small){
+ const W=small?410:664,H=small?313:348,L=44,R=W-18,T=44,B=H-55
+ const X=x=>L+(x-1)*(R-L)/5,Y=y=>B-y*(B-T)/2.22
+ const x=X(query.x),y=Y(m.y)
+ const path=Array.from({length:251},(_,j)=>{let q=1+j/50
+   return (j?'L':'M')+fmt(X(q),2)+' '+fmt(Y(estimate(q,m.h).y),2)}).join(' ')
+ const truthY=Y(1.4)
+ return [svgStart(W,H,`三条已知观测的核回归曲线。在 4.7 cm 处估计为 ${fmt(m.y)} cm。${showTruth?'真值 1.4 cm。':''}`),
+  tx(5,20,'花瓣宽度 / cm',14,gray),tx(x,20,'q = 4.7',15,gold,'middle',650),
+  ...[0,.5,1,1.5,2].map(v=>`<path d="M${L} ${Y(v)}H${R}" stroke="${line}" stroke-dasharray="${v?'3 4':'none'}"/>`+tx(L-11,Y(v)+5,fmt(v,1),14,gray,'end')),
+  ...[1,2,3,4,5,6].map(v=>tx(X(v),B+23,v,14,gray,'middle')),
+  tx((L+R)/2,H-4,'花瓣长度 / cm',14,gray,'middle'),
+  `<path d="M${x} 30V${B}" stroke="${gold}" stroke-dasharray="5 4" stroke-width="1.7"/>`,
+  `<path d="${path}" stroke="${green}" stroke-width="3" fill="none"/>`,
+  ...known.map((r,i)=>`<circle cx="${X(r.x)}" cy="${Y(r.y)}" r="${7+10*m.w[i]}" fill="${blue}" opacity="0.1"/><circle cx="${X(r.x)}" cy="${Y(r.y)}" r="5.8" stroke="white" stroke-width="2" fill="${blue}"/>`+tx(X(r.x)+(i===1?-11:8),Y(r.y)-13,'#'+r.id,15,blue,i===1?'end':'start',600)),
+  `<path d="M${x} ${y-9}l9 9-9 9-9-9Z" fill="${green}" stroke="white" stroke-width="2"/>`,
+  showTruth?`<path d="M${x-10} ${truthY}h20" stroke="#fff" stroke-width="6"/><path d="M${x-10} ${truthY}h20" stroke="${red}" stroke-width="3"/>`+tx(x+12,truthY+36,'实测 1.4',14,red,'start',600):'',
+  '</svg>'].join('')
+}
+</script>
+<script id="lesson">
+const $=id=>document.getElementById(id)
+const tabs=$('tabs'),panel=$('panel'),slider=$('width')
+let active=0,revealed=false
+const val=x=>x>0&&x<0.00005?x.toExponential(2):fmt(x,4)
+function explain(m,mode){
+ const h=fmt(m.h,2),y=fmt(m.y)
+ const fig=()=>`<figure><div class="wide">${architecture(m)}</div><figcaption>图 2　从左到右读上半部，再沿底部的蓝色支路向上读。各行先用完整精度计算再显示，末位可能有舍入差。窄屏可横向滑动。</figcaption></figure>`
+ const save='<div class="actions"><button id="save" class="action">下载当前 SVG</button><span class="note">16∶9 · 矢量图 · 文字可编辑</span></div>'
+ switch(mode){
+ case 0:return `<h3>两条支路，最后才相遇</h3><p>想象你只拿到了三张花瓣的测量卡。先遮住三条已知记录的宽度，根据长度相似程度分配权重。分完以后再翻开三张卡，用这些权重对宽度求平均。这里无需训练参数。</p>${fig()}${save}`
+ case 1:return `<h3>为什么 #102 得到的权重更大？</h3>
+ <p>看图 2 的 (b)。#54 和 #102 距离查询分别为 0.7 和 0.4 cm。两项共享归一化分母，所以比较它们时可以直接把分母约掉。</p>
+ <div class="math">α₅₄ / α₁₀₂ = exp[−(0.7² − 0.4²) / (2h²)]<br> = exp[−0.33 / (2 × ${h}²)] ≈ ${fmt(m.w[1]/m.w[2],4)}<small>这里距离和带宽都用厘米，指数没有单位。</small></div>
+ <p>现在 #102 的权重约为 #54 的 <b>${fmt(m.w[2]/m.w[1],2)} 倍</b>。调大 h，指数会更接近 0，两者的权重比就更接近 1。距离排序一直没变。</p>`
+ case 2:return `<h3>从 4.7 cm 走到 ${y} cm</h3><p>把长度向量 x 和宽度向量 y 都按行号 [1, 54, 102] 排列。查询 q 是标量。把它依次减去各行的长度，得到一个有符号的差值向量。</p>
+ <div class="wide"><table><thead><tr><th>记录</th><th>xᵢ / cm</th><th>q − xᵢ / cm</th><th>得分 sᵢ</th><th>权重 αᵢ</th><th>yᵢ / cm</th><th>αᵢ yᵢ / cm</th></tr></thead>
+ <tbody>${known.map((r,i)=>`<tr><td>#${r.id}</td><td>${fmt(r.x,1)}</td><td>${fmt(query.x-r.x,1)}</td><td>${fmt(m.scores[i],4)}</td><td>${val(m.w[i])}</td><td>${fmt(r.y,1)}</td><td>${val(m.parts[i])}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">q [标量] → q − x [3] → −(q − x)² / (2h²) [3] → softmax [3] → α 与 y 内积 [标量]。softmax 在已知记录这一轴上归一化。</p>
+ <div class="math">ŷ ≈ ${m.parts.map(val).join(' + ')} ≈ ${y} cm<small>表格显示了舍入后的读数。科学计数法中，e-7 代表乘以 10 的负七次方。</small></div>`
+ case 3:return `<h3>哪些量决定权重，哪些量进入读出？</h3>${fig()}${save}<p>检查图中的两条边。已知花瓣的宽度直接进入 (c)，并未参与 (b) 的相似度计算。查询本身的真实宽度不应进入任何计算节点。</p>`
+ case 4:return `<h3>为什么权重需要除以它们的和？</h3>
+ <p>在查询 q 附近，用一个常数 c 预测宽度。先选定正的高斯相似度 kᵢ。同样大小的预测误差，在长度更接近的花上权重更大。固定 q、h 和所有已知记录，只优化 c。</p>
+ <div class="math">kᵢ = exp[−(q − xᵢ)² / (2h²)]<br>L(c) = Σᵢ kᵢ (c − yᵢ)²<small>h &gt; 0，求和只包含三条已知记录。选用高斯核是一个建模选择。</small></div>
+ <div class="math">L′(c) = 2 Σᵢ kᵢ (c − yᵢ) = 0<br>c Σᵢ kᵢ = Σᵢ kᵢ yᵢ<br>c* = Σᵢ [ kᵢ / Σⱼ kⱼ ] yᵢ = ${y} cm<small>二阶导数 2 Σᵢ kᵢ 大于零，分母也严格为正，因此这是唯一的全局极小点。</small></div>
+ <p>方括号里的量就是权重 αᵢ。它们非负且和为 1，所以预测一定落在已知宽度的最小值 0.2 和最大值 1.9 cm 之间。调节带宽，看曲线能否突破这个范围。</p>`
+ case 5:return `<h3>怎样让一朵花逐渐失去影响？</h3>
+ <p>固定同样三条记录和查询长度 4.7 cm。沿着“是否使用邻居”这个问题换三条规则。这是概念演进图，未主张历史上的直接继承关系。</p>
+ <div class="steps"><article><strong>① 只取最近的</strong><p>只读 #102。查询越过两朵花的中点时，预测可能突然跳变。</p><b>1.900 cm</b></article>
+ <article><strong>② 半径内取平均</strong><p>设半径为 0.8 cm。#54 和 #102 各占一半。刚越过范围的样本会突然失去权重。</p><b>1.600 cm</b></article>
+ <article><strong>③ 距离越远影响越小</strong><p>改用高斯核，影响连续衰减。现在需要决定衰减有多快，带宽为 ${h} cm。</p><b>${y} cm</b></article></div>
+ <p class="note">在这个例子里最近点唯一。h 趋近 0 时，输出趋近 1.9 cm。h 趋于无穷时，三条记录各占三分之一，输出趋近 1.1333… cm。</p>`
+ }
+}
+function updatePanel(m){
+ panel.innerHTML=explain(m,active)
+ panel.setAttribute('aria-labelledby','tab'+active)
+ $('readout').textContent='h = '+fmt(m.h,2)+' cm  ·  ŷ = '+fmt(m.y)+' cm'
+ $('instruction').textContent='/teaching '+modes[active][0]+' 高斯核回归'
+ $('status').textContent=''
+ if($('save'))$('save').onclick=()=>{
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([architecture(m)],{type:'image/svg+xml;charset=utf-8'}))
+   a.download='iris-h'+fmt(m.h,2)+'.svg'
+   a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+}
+function render(){
+ const m=estimate(query.x,Number(slider.value))
+ $('h').value=fmt(m.h,2)+' cm'
+ $('width').setAttribute('aria-valuetext',fmt(m.h,2)+' 厘米')
+ $('estimate').value=fmt(m.y)+' cm'
+ $('weights').innerHTML=known.map((r,i)=>`<tr><td>#${r.id}</td><td>${fmt(r.x,1)}</td><td>${fmt(r.y,1)}</td><td>${pct(m.w[i])}<span class="track"><span style="width:${100*m.w[i]}%"></span></span></td></tr>`).join('')
+ $('chart').innerHTML=plot(m,revealed,$('chart').clientWidth<515)
+ $('answer').innerHTML=revealed?`<span class="truth">实测 1.400 cm</span>　绝对误差 ${fmt(Math.abs(m.y-1.4))} cm`:`<span class="note">最远的 #1 获得了 ${pct(m.w[0])} 的权重。</span>`
+ $('reveal').setAttribute('aria-pressed',String(revealed))
+ $('reveal').textContent=revealed?'隐藏真值':'揭晓真值'
+ updatePanel(m)
+}
+</script>
+<script id="controls">
+tabs.innerHTML=modes.map(([key,cn],i)=>`<button role="tab" id="tab${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}" aria-controls="panel"><span>${cn}</span><code>${key}</code></button>`).join('')
+function selectMode(i,focus=false) {
+ active=i
+ Array.from(tabs.children).forEach((b,j)=>{
+  b.setAttribute('aria-selected',String(i===j))
+  b.tabIndex=i===j?0:-1
+ })
+ if(focus)tabs.children[i].focus({preventScroll:true})
+ updatePanel(estimate(query.x,Number(slider.value)))
+}
+Array.from(tabs.children).forEach((b,i)=>b.onclick=()=>selectMode(i))
+tabs.onkeydown=e=>{
+ const go={ArrowLeft:(active+5)%6,ArrowRight:(active+1)%6,Home:0,End:5}
+ if(Object.hasOwn(go,e.key)){e.preventDefault();selectMode(go[e.key],true)}
+}
+slider.oninput=render
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{
+ slider.value=b.dataset.h
+ if(b.dataset.h==='0.6')revealed=false
+ render()
+})
+$('reveal').onclick=()=>{revealed=!revealed;render()}
+$('copy').onclick=async()=>{
+ const v=$('instruction')
+ try{await navigator.clipboard.writeText(v.textContent);$('status').textContent='指令已复制'}
+ catch{const s=window.getSelection(),r=document.createRange();r.selectNodeContents(v);s.removeAllRanges();s.addRange(r);$('status').textContent='指令已选中，请复制'}
+}
+const picker=$('picker'),prefix=$('prefix'),choices=$('choices')
+let cursor=0,items=[]
+function jump(i){
+ if(!items[i])return
+ picker.close()
+ selectMode(modes.indexOf(items[i]),true)
+ $('views').scrollIntoView({block:'start'})
+}
+function display(){
+ items=options(prefix.value)
+ choices.innerHTML=items.map(([key,cn,title],i)=>`<button role="option" tabindex="-1" aria-selected="${cursor===i}" id="choice${i}"><span class="key">${modes.indexOf(items[i])+1}</span><code>${key}</code><span>${cn} · ${title}</span></button>`).join('')||'<p class="note">没有匹配的讲法。清空输入即可查看六项。</p>'
+ if(items.length)prefix.setAttribute('aria-activedescendant','choice'+cursor)
+ else prefix.removeAttribute('aria-activedescendant')
+ Array.from(choices.querySelectorAll('button')).forEach((b,i)=>b.onclick=()=>jump(i))
+}
+$('open').onclick=()=>{prefix.value='/teaching ';cursor=0;display();picker.showModal();prefix.focus();prefix.setSelectionRange(prefix.value.length,prefix.value.length)}
+$('close').onclick=()=>picker.close()
+prefix.oninput=()=>{cursor=0;display()}
+prefix.onkeydown=e=>{
+ if(e.isComposing||!items.length)return
+ if(e.key==='Enter'){e.preventDefault();jump(cursor)}
+ if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();cursor=(cursor+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;display();$('choice'+cursor).scrollIntoView({block:'nearest'})}
+}
+window.addEventListener('resize',()=>{$('chart').innerHTML=plot(estimate(query.x,Number(slider.value)),revealed,$('chart').clientWidth<515)})
+render()
+</script>
+</html>
