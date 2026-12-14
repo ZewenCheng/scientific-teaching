@@ -1,0 +1,4 @@
+interface:
+  display_name: "Teaching · 科研可视化教学"
+  short_description: "/teaching  overview · zoom · trace · draw · derive · evolve"
+  default_prompt: "$teaching"

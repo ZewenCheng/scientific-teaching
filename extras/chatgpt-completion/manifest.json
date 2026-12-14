@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Teaching · 六项指令补全",
+  "version": "1.0.0",
+  "description": "在 ChatGPT 网页输入 /teaching 后选择一种讲法。只补全指令，不发送消息。",
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["completion.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
